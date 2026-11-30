@@ -6,9 +6,9 @@ Builds the optimized Keycloak image for the homelab with the
 
 | | |
 | --- | --- |
-| Image | `ghcr.io/mainman94/keycloak:<commit-sha>` |
+| Image | `ghcr.io/mainman94/keycloak:<keycloak-version>` (moving tag, pin the digest) |
 | Build options | PostgreSQL, health and metrics enabled, `linux/amd64` |
-| Base image | Keycloak 26.x pinned by digest in the builder's `Dockerfile` |
+| Base image | `quay.io/keycloak/keycloak`, version and digest in `build.yml` (`KEYCLOAK_VERSION`, `KEYCLOAK_DIGEST`) |
 | Consumer | Keycloak Operator CR in `multi-k8s-infra` (`eggenberg-talos-cluster-1`) |
 
 ## Themes
@@ -39,7 +39,7 @@ the pushed image (`build.yml`). Verification: see `SECURITY.md`.
 
 `.github/workflows/build.yml` builds on every pull request and publishes on
 pushes to `main` (or a manual run). The builder is pinned by commit SHA;
-Renovate bumps it, and with it the Keycloak version.
+Renovate bumps it and, separately, the Keycloak base version and digest.
 
 The image runs `start --optimized`, so the build-time options above must match
 the runtime configuration. Database URL, credentials, hostname and admin

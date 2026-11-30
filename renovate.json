@@ -38,5 +38,19 @@
       ],
       "automerge": false
     }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Keycloak base image in build.yml: version and digest on two env lines",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/build\\.yml$/"
+      ],
+      "matchStrings": [
+        "KEYCLOAK_VERSION:\\s*(?<currentValue>\\S+)\\s+KEYCLOAK_DIGEST:\\s*(?<currentDigest>sha256:[a-f0-9]+)"
+      ],
+      "depNameTemplate": "quay.io/keycloak/keycloak",
+      "datasourceTemplate": "docker"
+    }
   ]
 }
