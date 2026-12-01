@@ -1,0 +1,5 @@
+self-hosted-runner:
+  # shortcut: actionlint 1.7.12 ships no ubuntu-26.04 label yet, though GitHub
+  # already runs it; drop this file once actionlint knows the label.
+  labels:
+    - ubuntu-26.04
