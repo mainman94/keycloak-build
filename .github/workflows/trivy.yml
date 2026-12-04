@@ -27,7 +27,7 @@ jobs:
         with:
           scan-type: fs
           scanners: misconfig,secret
-          version: v0.76.2
+          version: v0.77.0
           format: sarif
           output: trivy.sarif
 
