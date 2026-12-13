@@ -1,0 +1,118 @@
+/* openclubhaus tokens (docs/brand, design system) mapped onto PatternFly v5. */
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("../fonts/space-grotesk.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+:root {
+  --och-brand: #1f5fd1;
+  --och-brand-strong: #1747a0;
+  --och-on-brand: #ffffff;
+  --och-surface: #ffffff;
+  --och-surface-subtle: #f5f7fc;
+  --och-ink: #14161a;
+  --och-muted: #4a5160;
+  --och-line: #d5d9e2;
+  --och-line-strong: #8a91a0;
+  --och-danger: #b3261e;
+}
+:root.pf-v5-theme-dark {
+  --och-brand: #7aa7ff;
+  --och-brand-strong: #a8c6ff;
+  --och-on-brand: #0f1218;
+  --och-surface: #0f1218;
+  --och-surface-subtle: #171b23;
+  --och-ink: #eceef3;
+  --och-muted: #a4abba;
+  --och-line: #2a303c;
+  --och-line-strong: #687082;
+  --och-danger: #ff8f86;
+}
+
+:root,
+:root.pf-v5-theme-dark {
+  --pf-v5-global--FontFamily--text: "Inter", system-ui, sans-serif;
+  --pf-v5-global--FontFamily--heading: "Space Grotesk", "Inter", sans-serif;
+  --pf-v5-global--primary-color--100: var(--och-brand);
+  --pf-v5-global--primary-color--200: var(--och-brand-strong);
+  --pf-v5-global--link--Color: var(--och-brand);
+  --pf-v5-global--link--Color--hover: var(--och-brand-strong);
+  --pf-v5-global--Color--100: var(--och-ink);
+  --pf-v5-global--Color--200: var(--och-muted);
+  --pf-v5-global--BackgroundColor--100: var(--och-surface);
+  --pf-v5-global--BorderColor--100: var(--och-line);
+  --pf-v5-global--BorderColor--200: var(--och-line-strong);
+  --pf-v5-global--danger-color--100: var(--och-danger);
+  --pf-v5-global--BorderRadius--sm: 6px;
+  --pf-v5-global--BorderRadius--lg: 12px;
+  --pf-v5-global--BoxShadow--md: none;
+  --pf-v5-global--BoxShadow--lg: none;
+  --pf-v5-c-button--BorderRadius: 8px;
+  --pf-v5-c-form-control--BorderRadius: 6px;
+}
+
+/* PatternFly dark sets button colours on the component itself. */
+:root .pf-v5-c-button,
+:root.pf-v5-theme-dark .pf-v5-c-button {
+  --pf-v5-c-button--m-primary--Color: var(--och-on-brand);
+  --pf-v5-c-button--m-primary--hover--Color: var(--och-on-brand);
+  --pf-v5-c-button--m-primary--BackgroundColor: var(--och-brand);
+  --pf-v5-c-button--m-primary--hover--BackgroundColor: var(--och-brand-strong);
+  --pf-v5-c-button--m-primary--focus--BackgroundColor: var(--och-brand-strong);
+}
+
+/* No stock background image, no coloured top border, no card shadow. */
+.login-pf body {
+  background: var(--och-surface-subtle);
+}
+.pf-v5-c-login__main {
+  background: var(--och-surface);
+  border: 1px solid var(--och-line);
+  border-radius: 12px;
+  box-shadow: none;
+}
+.pf-v5-c-login__main-header {
+  border-top: 0;
+}
+.pf-v5-c-login__main-header h1,
+.pf-v5-c-title {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Header: mark + wordmark ("openclub" 400 + <b>haus</b> 700 from displayNameHtml). */
+#kc-header-wrapper {
+  line-height: 44px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.03em;
+  color: var(--och-ink) !important;
+}
+#kc-header-wrapper::before {
+  content: "";
+  display: inline-block;
+  vertical-align: top;
+  width: 44px;
+  height: 44px;
+  margin-right: 12px;
+  background: url("../img/mark.svg") center / contain no-repeat;
+}
+#kc-header-wrapper b,
+#kc-header-wrapper strong {
+  font-weight: 700;
+}
+
+:focus-visible {
+  outline: 2px solid var(--och-brand);
+  outline-offset: 2px;
+}
