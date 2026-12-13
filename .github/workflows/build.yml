@@ -47,7 +47,7 @@ jobs:
 
       - name: Build Keycloak image
         id: keycloak
-        uses: FullStackS-GmbH/keycloak-image-builder@61415430d63e517a074d034b3a1b3cba01176c6c # main
+        uses: FullStackS-GmbH/keycloak-image-builder@52b5c128ac3716047abcebb4e11ac12f0c7402a1 # main
         with:
           image-name: ghcr.io/${{ github.repository_owner }}/keycloak
           image-tag: ${{ env.KEYCLOAK_VERSION }}
