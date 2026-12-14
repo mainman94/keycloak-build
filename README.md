@@ -18,6 +18,11 @@ login theme on top of `keycloak.v2`: it adds `css/homelab.css` and a logo and
 leaves templates and messages to the parent. Select it per realm
 (`login_theme = "homelab"` in `homelab/terraform/keycloak`).
 
+`openclubhaus` is the login theme of the openclubhaus realm, the same CSS-only
+pattern with the openclubhaus brand and self-hosted fonts (Inter, Space
+Grotesk; OFL licenses beside them). Its source of truth is the openclubhouse
+repository (`deploy/keycloak/themes/openclubhaus`); copy changes over from there.
+
 Try a change locally without a build (theme cache off, reload to see edits):
 
 ```sh
