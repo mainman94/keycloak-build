@@ -30,8 +30,8 @@ jobs:
       # Keycloak base, bumped by Renovate (regex manager in renovate.json).
       # The version doubles as the image tag, so multi-k8s-infra's Renovate
       # can read it; it must match the operator version there.
-      KEYCLOAK_VERSION: 26.8.2
-      KEYCLOAK_DIGEST: sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3
+      KEYCLOAK_VERSION: 26.8.4
+      KEYCLOAK_DIGEST: sha256:787cf57bff6f1b363a17e15bb87e08b9807159c67c22dc643cf794b740157504
     steps:
       # Optimized image for the homelab Keycloak Operator CR
       # (multi-k8s-infra, eggenberg-talos-cluster-1): PostgreSQL, health and
